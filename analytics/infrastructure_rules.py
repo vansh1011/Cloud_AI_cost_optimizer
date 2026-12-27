@@ -9,7 +9,7 @@ WEEKLY_RUNNING_HOURS = 50.0
 WEEKLY_TOTAL_HOURS = 168.0
 
 HIGH_LATENCY_THRESHOLD_MS = 400.0
-HIGH_ERROR_COUNT_THRESHOLD = 15.0
+HIGH_ERROR_RATE_THRESHOLD_PER_HOUR = 15.0
 
 R3_MAX_OFF_HOURS_CPU = 5.0
 R3_MAX_MEMORY = 70.0
@@ -81,12 +81,27 @@ def _is_non_production(resource):
 def _has_high_performance_risk(resource):
     latency = _as_number(resource.get("avg_latency"))
     errors = _as_number(resource.get("total_errors"))
+    observed_hours = _as_number(resource.get("observed_hours"))
+
+    error_rate = None
+
+    if (
+        errors is not None
+        and observed_hours is not None
+        and observed_hours > 0
+    ):
+        error_rate = errors / observed_hours
 
     return (
-        (latency is not None and latency >= HIGH_LATENCY_THRESHOLD_MS)
-        or (errors is not None and errors >= HIGH_ERROR_COUNT_THRESHOLD)
+        (
+            latency is not None
+            and latency >= HIGH_LATENCY_THRESHOLD_MS
+        )
+        or (
+            error_rate is not None
+            and error_rate >= HIGH_ERROR_RATE_THRESHOLD_PER_HOUR
+        )
     )
-
 
 def _confidence(resource, base_confidence):
     observed_days = _as_number(resource.get("observed_days"))
