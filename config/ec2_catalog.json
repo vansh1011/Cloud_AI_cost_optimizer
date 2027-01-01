@@ -1,63 +1,189 @@
 {
   "metadata": {
+    "region": "us-east-1",
+    "os": "Linux",
     "currency": "USD",
-    "rate_basis": "DEMO_REFERENCE_FROM_EXISTING_CODE",
-    "notes": "Expand with verified regional AWS EC2, Graviton4, EBS gp3, and IPv4 rates in Step 2."
+    "as_of": "2027-01-02",
+    "rate_basis": "AWS_ON_DEMAND_REFERENCE",
+    "notes": "Verified us-east-1 baseline. Expandable via AWS Price List API without code changes."
   },
   "fixed_overhead_assumptions": {
-    "ebs_gp3_usd_per_gb_month": null,
-    "public_ipv4_usd_per_hour": null
+    "ebs_gp3_usd_per_gb_month": 0.08,
+    "ebs_gp3_included_iops": 3000,
+    "ebs_gp3_included_throughput_mib_s": 125,
+    "ebs_gp3_extra_iops_usd_per_month": 0.005,
+    "ebs_gp3_extra_throughput_mib_s_usd_per_month": 0.04,
+    "public_ipv4_usd_per_hour": 0.005
   },
   "instances": {
     "m5.2xlarge": {
+      "family": "m5",
       "vcpu": 8,
       "memory_gib": 32,
       "arch": "x86_64",
       "hourly_usd": 0.384,
       "downsize_target": "m5.xlarge",
+      "memory_optimized_target": null,
       "graviton_target": null,
-      "network_limit_gbps": null,
-      "ebs_limit_mbps": null
+      "network_limit_gbps": 10.0,
+      "ebs_baseline_bandwidth_mbps": null,
+      "ebs_max_bandwidth_mbps": 4750
     },
     "m5.xlarge": {
+      "family": "m5",
       "vcpu": 4,
       "memory_gib": 16,
       "arch": "x86_64",
       "hourly_usd": 0.192,
       "downsize_target": "m5.large",
-      "graviton_target": null,
-      "network_limit_gbps": null,
-      "ebs_limit_mbps": null
+      "memory_optimized_target": "r5.large",
+      "graviton_target": "m8g.xlarge",
+      "network_limit_gbps": 10.0,
+      "ebs_baseline_bandwidth_mbps": 1150,
+      "ebs_max_bandwidth_mbps": 4750
     },
     "m5.large": {
+      "family": "m5",
       "vcpu": 2,
       "memory_gib": 8,
       "arch": "x86_64",
       "hourly_usd": 0.096,
       "downsize_target": null,
+      "memory_optimized_target": null,
+      "graviton_target": "m8g.large",
+      "network_limit_gbps": 10.0,
+      "ebs_baseline_bandwidth_mbps": 650,
+      "ebs_max_bandwidth_mbps": 4750
+    },
+    "c5.2xlarge": {
+      "family": "c5",
+      "vcpu": 8,
+      "memory_gib": 16,
+      "arch": "x86_64",
+      "hourly_usd": 0.34,
+      "downsize_target": "c5.xlarge",
+      "memory_optimized_target": null,
       "graviton_target": null,
       "network_limit_gbps": null,
-      "ebs_limit_mbps": null
+      "ebs_baseline_bandwidth_mbps": 2300,
+      "ebs_max_bandwidth_mbps": 4750
+    },
+    "c5.xlarge": {
+      "family": "c5",
+      "vcpu": 4,
+      "memory_gib": 8,
+      "arch": "x86_64",
+      "hourly_usd": 0.17,
+      "downsize_target": "c5.large",
+      "memory_optimized_target": null,
+      "graviton_target": null,
+      "network_limit_gbps": null,
+      "ebs_baseline_bandwidth_mbps": null,
+      "ebs_max_bandwidth_mbps": null
+    },
+    "c5.large": {
+      "family": "c5",
+      "vcpu": 2,
+      "memory_gib": 4,
+      "arch": "x86_64",
+      "hourly_usd": 0.085,
+      "downsize_target": null,
+      "memory_optimized_target": null,
+      "graviton_target": null,
+      "network_limit_gbps": null,
+      "ebs_baseline_bandwidth_mbps": 650,
+      "ebs_max_bandwidth_mbps": 4750
+    },
+    "r5.xlarge": {
+      "family": "r5",
+      "vcpu": 4,
+      "memory_gib": 32,
+      "arch": "x86_64",
+      "hourly_usd": 0.252,
+      "downsize_target": "r5.large",
+      "memory_optimized_target": null,
+      "graviton_target": null,
+      "network_limit_gbps": null,
+      "ebs_baseline_bandwidth_mbps": 1150,
+      "ebs_max_bandwidth_mbps": 4750
     },
     "r5.large": {
+      "family": "r5",
       "vcpu": 2,
       "memory_gib": 16,
       "arch": "x86_64",
       "hourly_usd": 0.126,
       "downsize_target": null,
-      "graviton_target": null,
+      "memory_optimized_target": null,
+      "graviton_target": "r8g.large",
       "network_limit_gbps": null,
-      "ebs_limit_mbps": null
+      "ebs_baseline_bandwidth_mbps": 650,
+      "ebs_max_bandwidth_mbps": 4750
     },
     "t3.large": {
+      "family": "t3",
       "vcpu": 2,
       "memory_gib": 8,
       "arch": "x86_64",
       "hourly_usd": 0.0832,
       "downsize_target": null,
+      "memory_optimized_target": null,
+      "graviton_target": "t4g.large",
+      "network_limit_gbps": 5.0,
+      "ebs_baseline_bandwidth_mbps": null,
+      "ebs_max_bandwidth_mbps": null
+    },
+    "t4g.large": {
+      "family": "t4g",
+      "vcpu": 2,
+      "memory_gib": 8,
+      "arch": "arm64",
+      "hourly_usd": 0.0672,
+      "downsize_target": null,
+      "memory_optimized_target": null,
+      "graviton_target": null,
+      "network_limit_gbps": 5.0,
+      "ebs_baseline_bandwidth_mbps": null,
+      "ebs_max_bandwidth_mbps": null
+    },
+    "m8g.xlarge": {
+      "family": "m8g",
+      "vcpu": 4,
+      "memory_gib": 16,
+      "arch": "arm64",
+      "hourly_usd": 0.1795,
+      "downsize_target": "m8g.large",
+      "memory_optimized_target": null,
+      "graviton_target": null,
+      "network_limit_gbps": 12.5,
+      "ebs_baseline_bandwidth_mbps": 1250,
+      "ebs_max_bandwidth_mbps": 10000
+    },
+    "m8g.large": {
+      "family": "m8g",
+      "vcpu": 2,
+      "memory_gib": 8,
+      "arch": "arm64",
+      "hourly_usd": 0.0898,
+      "downsize_target": null,
+      "memory_optimized_target": null,
       "graviton_target": null,
       "network_limit_gbps": null,
-      "ebs_limit_mbps": null
+      "ebs_baseline_bandwidth_mbps": null,
+      "ebs_max_bandwidth_mbps": 10000
+    },
+    "r8g.large": {
+      "family": "r8g",
+      "vcpu": 2,
+      "memory_gib": 16,
+      "arch": "arm64",
+      "hourly_usd": 0.1178,
+      "downsize_target": null,
+      "memory_optimized_target": null,
+      "graviton_target": null,
+      "network_limit_gbps": null,
+      "ebs_baseline_bandwidth_mbps": null,
+      "ebs_max_bandwidth_mbps": null
     }
   }
 }
