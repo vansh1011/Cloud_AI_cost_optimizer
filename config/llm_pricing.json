@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "currency": "USD",
+    "rate_basis": "DEMO_REFERENCE_FROM_EXISTING_CODE",
+    "notes": "Keep mock models temporarily for sample_data compatibility; replace/add real provider models in Step 2."
+  },
+  "models": {
+    "Expensive-Model": {
+      "provider": "mock",
+      "input_per_mtok": 5.0,
+      "output_per_mtok": 15.0,
+      "cache_min_tokens": 1024,
+      "cache_write_5m_mult": 1.25,
+      "cache_write_1h_mult": 2.0,
+      "cache_read_mult": 0.1,
+      "cache_storage_per_mtok_hr": 0.0,
+      "batch_multiplier": 0.5,
+      "batch_cache_stacking": false,
+      "long_context_threshold_tokens": null,
+      "long_context_input_mult": 1.0,
+      "long_context_output_mult": 1.0,
+      "residency_pin_mult": 1.0,
+      "downgrade_target": "Small-Model"
+    },
+    "Small-Model": {
+      "provider": "mock",
+      "input_per_mtok": 0.25,
+      "output_per_mtok": 0.75,
+      "cache_min_tokens": 1024,
+      "cache_write_5m_mult": 1.25,
+      "cache_write_1h_mult": 2.0,
+      "cache_read_mult": 0.1,
+      "cache_storage_per_mtok_hr": 0.0,
+      "batch_multiplier": 0.5,
+      "batch_cache_stacking": false,
+      "long_context_threshold_tokens": null,
+      "long_context_input_mult": 1.0,
+      "long_context_output_mult": 1.0,
+      "residency_pin_mult": 1.0,
+      "downgrade_target": null
+    }
+  }
+}

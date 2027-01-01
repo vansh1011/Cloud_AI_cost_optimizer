@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "currency": "USD",
+    "rate_basis": "DEMO_REFERENCE_FROM_EXISTING_CODE",
+    "notes": "Expand with verified regional AWS EC2, Graviton4, EBS gp3, and IPv4 rates in Step 2."
+  },
+  "fixed_overhead_assumptions": {
+    "ebs_gp3_usd_per_gb_month": null,
+    "public_ipv4_usd_per_hour": null
+  },
+  "instances": {
+    "m5.2xlarge": {
+      "vcpu": 8,
+      "memory_gib": 32,
+      "arch": "x86_64",
+      "hourly_usd": 0.384,
+      "downsize_target": "m5.xlarge",
+      "graviton_target": null,
+      "network_limit_gbps": null,
+      "ebs_limit_mbps": null
+    },
+    "m5.xlarge": {
+      "vcpu": 4,
+      "memory_gib": 16,
+      "arch": "x86_64",
+      "hourly_usd": 0.192,
+      "downsize_target": "m5.large",
+      "graviton_target": null,
+      "network_limit_gbps": null,
+      "ebs_limit_mbps": null
+    },
+    "m5.large": {
+      "vcpu": 2,
+      "memory_gib": 8,
+      "arch": "x86_64",
+      "hourly_usd": 0.096,
+      "downsize_target": null,
+      "graviton_target": null,
+      "network_limit_gbps": null,
+      "ebs_limit_mbps": null
+    },
+    "r5.large": {
+      "vcpu": 2,
+      "memory_gib": 16,
+      "arch": "x86_64",
+      "hourly_usd": 0.126,
+      "downsize_target": null,
+      "graviton_target": null,
+      "network_limit_gbps": null,
+      "ebs_limit_mbps": null
+    },
+    "t3.large": {
+      "vcpu": 2,
+      "memory_gib": 8,
+      "arch": "x86_64",
+      "hourly_usd": 0.0832,
+      "downsize_target": null,
+      "graviton_target": null,
+      "network_limit_gbps": null,
+      "ebs_limit_mbps": null
+    }
+  }
+}

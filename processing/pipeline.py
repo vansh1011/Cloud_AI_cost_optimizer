@@ -14,8 +14,6 @@ PIPELINE_STEPS = [
     "analytics.ai_analyzer",
     "processing.build_gold",
     "analytics.infrastructure_analyzer",
-    "analytics.savings_estimator",
-    "analytics.confidence_evaluator",
     "recommendations.recommendation_engine",
     "recommendations.ranking_engine",
     "backend.load_recommendations",

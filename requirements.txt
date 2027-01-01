@@ -1,1 +1,10 @@
+pyspark
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg2-binary
+python-dotenv
 python-multipart
+pydantic
+pytest
+httpx
