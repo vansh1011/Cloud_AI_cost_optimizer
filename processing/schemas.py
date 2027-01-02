@@ -59,6 +59,7 @@ AI_USAGE_SILVER_SCHEMA = T.StructType([
     T.StructField("has_deterministic_verifier", T.BooleanType(), False),
     T.StructField("input_tokens", T.LongType(), False),
     T.StructField("output_tokens", T.LongType(), False),
+    T.StructField("prefix_tokens", T.LongType(), False),
     T.StructField("cache_write_tokens", T.LongType(), False),
     T.StructField("cache_read_tokens", T.LongType(), False),
     T.StructField("cache_ttl_minutes", T.IntegerType(), True),
